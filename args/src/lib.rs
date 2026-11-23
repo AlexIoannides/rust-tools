@@ -8,6 +8,24 @@ use anyhow::{Context, Result};
 
 use count::count_lines;
 
+/// Counts the lines in the file at `path`.
+///
+/// Opens `path` as a buffered file and delegates line counting to [`count_lines`].
+///
+/// # Errors
+///
+/// Returns an error if the file cannot be opened or if reading its contents fails.
+/// The error context includes the supplied file path.
+///
+/// # Examples
+///
+/// ```
+/// use args::count_lines_in_file;
+///
+/// let line_count = count_lines_in_file(&"src/test_file.txt".to_string())?;
+/// assert_eq!(line_count, 5);
+/// # Ok::<(), anyhow::Error>(())
+/// ```
 pub fn count_lines_in_file(path: &String) -> Result<usize> {
     let file = fs::File::open(path).with_context(|| path.clone())?;
     count_lines(io::BufReader::new(file)).with_context(|| path.clone())
