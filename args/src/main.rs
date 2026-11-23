@@ -10,8 +10,7 @@ fn main() -> Result<()> {
         bail!("USAGE: count <FILE>")
     }
     for path in paths {
-        let n_lines = count_lines_in_file(&path)?;
-        println!("{path}: {n_lines} lines");
+        println!("{}: {} lines", path, count_lines_in_file(&path)?);
     }
     Ok(())
 }
