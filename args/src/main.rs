@@ -1,13 +1,12 @@
-use std::{env, fs, io};
+use std::env;
 
 use anyhow::{Context, Result};
 
-use count::count_lines;
+use args::count_lines_in_file;
 
 fn main() -> Result<()> {
     let path = env::args().nth(1).context("USAGE: count <FILE>")?;
-    let file = fs::File::open(&path)?;
-    let n_lines = count_lines(io::BufReader::new(file))?;
+    let n_lines = count_lines_in_file(&path)?;
     println!("{n_lines} lines");
     Ok(())
 }
