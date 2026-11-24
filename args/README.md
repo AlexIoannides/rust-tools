@@ -1,5 +1,7 @@
 # Example Crate: args
 
+This program extends the example in `rust-tools/count` by allowing a list of files to be provided to CLI. The program iterates over the list opening the files and counting lines. The `count_lines` function from the `count` crate is used for the line counting logic by adding it to the list of dependencies in `Cargo.toml`.
+
 Build the example:
 
 ```text
@@ -14,7 +16,7 @@ cat README.md | ./target/release/count
 
 ## Notes
 
-While working through this section of book the error-handling control flow was evolved in several stages.
+While working through this section of book the error-handling control flow of the primitive (non-library) version of the program was evolved in several stages.
 
 ### First Principles Error Handling
 
