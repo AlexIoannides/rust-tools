@@ -2,12 +2,15 @@
 
 use std::io::stdin;
 
-use flags::count_words;
+use flags::{Count, count_lines_and_words};
 
 fn main() {
-    let wc = count_words(stdin().lock());
-    match wc {
-        Ok(n) => println!("{n} words"),
+    let count = count_lines_and_words(stdin().lock());
+    match count {
+        Ok(Count {
+            lines: lc,
+            words: wc,
+        }) => println!("{lc} lines and {wc} words"),
         Err(msg) => println!("ERROR: {msg}"),
     }
 }
