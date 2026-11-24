@@ -11,7 +11,7 @@ cargo build --release
 Run the example:
 
 ```text
-cat README.md | ./target/release/count
+./target/release/args README.md Cargo.toml
 ```
 
 ## Notes
