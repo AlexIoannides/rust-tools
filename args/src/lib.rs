@@ -22,7 +22,7 @@ use count::count_lines;
 /// ```
 /// use args::count_lines_in_file;
 ///
-/// let line_count = count_lines_in_file(&"src/test_file.txt".to_string())?;
+/// let line_count = count_lines_in_file(&"src/test_data/test_file.txt".to_string())?;
 /// assert_eq!(line_count, 5);
 /// # Ok::<(), anyhow::Error>(())
 /// ```
@@ -38,7 +38,7 @@ mod tests {
 
     #[test]
     fn count_lines_in_file_returns_expected_line_count() {
-        let test_file_path = "src/test_file.txt".to_string();
+        let test_file_path = "src/test_data/test_file.txt".to_string();
         let actual_lc = count_lines_in_file(&test_file_path).unwrap();
         let expect_lc = 5;
         assert_eq!(
