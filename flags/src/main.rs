@@ -1,7 +1,13 @@
 // TODO
 
-use flags::add;
+use std::io::stdin;
+
+use flags::count_words;
 
 fn main() {
-    println!("2 + 2 = {}", add(2, 2));
+    let wc = count_words(stdin().lock());
+    match wc {
+        Ok(n) => println!("{n} words"),
+        Err(msg) => println!("ERROR: {msg}"),
+    }
 }
