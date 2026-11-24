@@ -1,12 +1,16 @@
 use std::io::{BufRead, Result};
 
-pub fn count_words<T: BufRead>(_input: T) -> Result<usize> {
-    Ok(0)
+pub fn count_words<T: BufRead>(input: T) -> Result<usize> {
+    let mut count = 0;
+    for line in input.lines() {
+        count += line?.split_whitespace().count();
+    }
+    Ok(count)
 }
 
 #[cfg(test)]
 mod tests {
-    use std::io::{BufReader, Cursor};
+    use std::io::Cursor;
 
     use super::*;
 
