@@ -17,7 +17,7 @@ pub fn count_lines_and_words<T: BufRead>(input: T) -> Result<Count> {
 
 #[cfg(test)]
 mod tests {
-    use std::io::Cursor;
+    use std::io::{BufReader, Cursor, Error, Read};
 
     use super::*;
 
@@ -43,5 +43,20 @@ mod tests {
             "wrong word count - expected {}, got {}",
             expect_wc, actual_count.words
         );
+    }
+
+    struct ErrorReader;
+
+    impl Read for ErrorReader {
+        fn read(&mut self, _buf: &mut [u8]) -> Result<usize> {
+            Err(Error::other("oh no"))
+        }
+    }
+
+    #[test]
+    fn count_lines_handles_io_errors() {
+        let input = BufReader::new(ErrorReader);
+        let lc = count_lines_and_words(input);
+        assert!(lc.is_err(), "no error returned")
     }
 }
