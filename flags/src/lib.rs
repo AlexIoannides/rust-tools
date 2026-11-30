@@ -6,8 +6,13 @@ pub struct Count {
     pub words: usize,
 }
 
-pub fn count_lines_and_words<T: BufRead>(_input: T) -> Result<Count> {
-    Ok(Count::default())
+pub fn count_lines_and_words<T: BufRead>(input: T) -> Result<Count> {
+    let mut counts = Count::default();
+    for line in input.lines() {
+        counts.words += line?.split_whitespace().count();
+        counts.lines += 1;
+    }
+    Ok(counts)
 }
 
 #[cfg(test)]
