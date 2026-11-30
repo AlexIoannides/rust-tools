@@ -1,16 +1,18 @@
-// TODO
+use std::env;
 
-use std::io::stdin;
+use anyhow::{Result, bail};
 
-use flags::{Count, count_lines_and_words};
+use flags::count_lines_in_file;
 
-fn main() {
-    let count = count_lines_and_words(stdin().lock());
-    match count {
-        Ok(Count {
-            lines: lc,
-            words: wc,
-        }) => println!("{lc} lines and {wc} words"),
-        Err(msg) => println!("ERROR: {msg}"),
+fn main() -> Result<()> {
+    let paths: Vec<_> = env::args().skip(1).collect();
+    if paths.is_empty() {
+        bail!("USAGE: count <FILE>")
     }
+    for path in paths {
+        let count = count_lines_in_file(&path)?;
+        println!("{}: {} lines", path, count.lines);
+        println!("{}: {} words", path, count.words);
+    }
+    Ok(())
 }
