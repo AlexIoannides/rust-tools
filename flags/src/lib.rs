@@ -3,19 +3,16 @@ use std::io::{BufRead, BufReader};
 
 use anyhow::{Context as _, Result};
 
-
 #[derive(Default)]
 pub struct Count {
     pub lines: usize,
     pub words: usize,
 }
 
-
 pub fn count_lines_in_file(path: &String) -> Result<Count> {
     let file = File::open(path).with_context(|| path.clone())?;
     count_lines_and_words(BufReader::new(file)).with_context(|| path.clone())
 }
-
 
 pub fn count_lines_and_words<T: BufRead>(input: T) -> Result<Count> {
     let mut counts = Count::default();
