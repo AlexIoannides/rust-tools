@@ -26,12 +26,18 @@ mod tests {
         let input = Cursor::new("The cat sat\non the mat.");
         let actual_count = count_lines_and_words(input).unwrap();
         let expect_lc = 2;
-        let expect_wc = 6;
         assert_eq!(
             actual_count.lines, expect_lc,
             "wrong lin1e count - expected {}, got {}",
             expect_lc, actual_count.lines
         );
+    }
+
+    #[test]
+    fn count_lines_returns_expected_word_count() {
+        let input = Cursor::new("The cat sat\non the mat.");
+        let actual_count = count_lines_and_words(input).unwrap();
+        let expect_wc = 6;
         assert_eq!(
             actual_count.words, expect_wc,
             "wrong word count - expected {}, got {}",
