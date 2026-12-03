@@ -11,7 +11,19 @@ fn binary_with_no_args_prints_usage() {
 }
 
 #[test]
-fn binary_counts_lines_in_names_file() {}
+fn binary_counts_lines_in_names_file() {
+    cargo_bin_cmd!("flags")
+        .arg("tests/data/test_file.txt")
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("2 lines"));
+}
 
 #[test]
-fn binary_counts_words_in_names_file() {}
+fn binary_counts_words_in_names_file() {
+    cargo_bin_cmd!("flags")
+        .arg("tests/data/test_file.txt")
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("5 words"));
+}
