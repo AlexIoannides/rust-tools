@@ -16,9 +16,9 @@ fn binary_counts_lines_in_names_file() {
     let arg2 = "tests/data/test_file_2.txt";
     let expected_stdout_1 = format!("{arg1}: 2 lines");
     let expected_stdout_2 = format!("{arg2}: 3 lines");
+
     cargo_bin_cmd!("flags")
-        .arg(arg1)
-        .arg(arg2)
+        .args([arg1, arg2])
         .assert()
         .success()
         .stdout(predicate::str::contains(expected_stdout_1))
@@ -31,10 +31,11 @@ fn binary_counts_words_in_names_file() {
     let arg2 = "tests/data/test_file_2.txt";
     let expected_stdout_1 = format!("{arg1}: 5 words");
     let expected_stdout_2 = format!("{arg2}: 6 words");
+
     cargo_bin_cmd!("flags")
-        .arg(arg1)
-        .arg(arg2)
+        .args(["-w", arg1, arg2])
         .assert()
         .success()
         .stdout(predicate::str::contains(expected_stdout_1))
-        .stdout(predicate::str::contains(expected_stdout_2));}
+        .stdout(predicate::str::contains(expected_stdout_2));
+}
