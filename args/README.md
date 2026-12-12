@@ -17,7 +17,7 @@ Run the example:
 Generate and view documentation locally:
 
 ```text
-cargo doc --open
+cargo doc --no-deps --open
 ```
 
 ## Notes
