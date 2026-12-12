@@ -23,7 +23,7 @@ cargo test
 Generate and view documentation locally:
 
 ```text
-cargo doc --open
+cargo doc --no-deps --open
 ```
 
 The library source is in `src/lib.rs` and the binary entrypoint is `src/main.rs`.

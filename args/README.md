@@ -14,6 +14,12 @@ Run the example:
 ./target/release/args README.md Cargo.toml
 ```
 
+Generate and view documentation locally:
+
+```text
+cargo doc --no-deps --open
+```
+
 ## Notes
 
 While working through this section of book the error-handling control flow of the primitive (non-library) version of the program was evolved in several stages.
