@@ -1,17 +1,25 @@
+//! Command-line interface for counting lines or words in files.
+
 use anyhow::{Result, bail};
 use clap::Parser;
 
 use flags::count_lines_in_file;
 
+/// The measurement to display for each input file.
 enum CountMode {
+    /// Count whitespace-separated words.
     Words,
+    /// Count lines.
     Lines,
 }
 
+/// Command-line arguments accepted by the executable.
 #[derive(Parser)]
 struct Args {
+    /// Count whitespace-separated words instead of lines.
     #[arg(short, long)]
     words: bool,
+    /// Files to count.
     #[arg(required = true)]
     files: Vec<String>,
 }

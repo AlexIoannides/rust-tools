@@ -1,19 +1,34 @@
+//! Utilities for counting lines and whitespace-separated words in text.
+
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
 use anyhow::{Context as _, Result};
 
+/// Counts for a text input.
 #[derive(Default)]
 pub struct Count {
+    /// Number of lines.
     pub lines: usize,
+    /// Number of whitespace-separated words.
     pub words: usize,
 }
 
+/// Counts the lines and whitespace-separated words in a file.
+///
+/// # Errors
+///
+/// Returns an error if the file cannot be opened or read.
 pub fn count_lines_in_file(path: &String) -> Result<Count> {
     let file = File::open(path).with_context(|| path.clone())?;
     count_lines_and_words(BufReader::new(file)).with_context(|| path.clone())
 }
 
+/// Counts the lines and whitespace-separated words in a readable input.
+///
+/// # Errors
+///
+/// Returns an error if reading a line fails.
 pub fn count_lines_and_words<T: BufRead>(input: T) -> Result<Count> {
     let mut counts = Count::default();
     for line in input.lines() {
