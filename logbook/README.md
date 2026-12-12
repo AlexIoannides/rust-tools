@@ -11,7 +11,7 @@ cargo build --release
 Run the example:
 
 ```text
-./target/release/hello
+./target/release/logbook 'Hello, world!' 'My name is Alex'
 ```
 
 Run tests:
