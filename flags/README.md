@@ -34,6 +34,12 @@ README.md: 125 words
 ../README.md: 14 words
 ```
 
+Generate and view documentation locally:
+
+```text
+cargo doc --open
+```
+
 ## Notes
 
 At the top of `tests/integration.rs` is the following import:
