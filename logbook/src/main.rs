@@ -2,11 +2,11 @@
 
 use std::{
     env,
-    fs::{File, read_to_string},
+    fs,
     io::Write,
 };
 
-use ::anyhow::{Result, bail};
+use ::anyhow::Result;
 
 const LOGBOOK_FILENAME: &str = "logbook.txt";
 
@@ -14,20 +14,24 @@ fn main() -> Result<()> {
     // Get message to add to log
     let args: Vec<_> = env::args().skip(1).collect();
     if args.is_empty() {
-        bail!("Usage: logbook <MESSAGE>");
+        match fs::exists(LOGBOOK_FILENAME) {
+            Ok(true) => {
+                // Print current state of log
+                let log = fs::read_to_string(LOGBOOK_FILENAME)?;
+                print!("{log}");
+            },
+            Ok(false) => println!("Logbook is empty."),
+            Err(_) => println!("Cannot access FS."),
+        }
+    } else {
+        // Write to log
+        let file = fs::File::options()
+            .create(true)
+            .append(true)
+            .open(LOGBOOK_FILENAME)?;
+        let msg = args.join("\n");
+        writeln!(&file, "{msg}")?;
     }
-
-    // Write to log
-    let file = File::options()
-        .create(true)
-        .append(true)
-        .open(LOGBOOK_FILENAME)?;
-    let msg = args.join("\n");
-    writeln!(&file, "{msg}")?;
-
-    // Print current state of log
-    let log = read_to_string(LOGBOOK_FILENAME)?;
-    print!("{log}");
 
     // Exit
     Ok(())
