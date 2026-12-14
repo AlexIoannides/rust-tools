@@ -1,7 +1,9 @@
 //! Logbook API
 
-pub fn read(path: &str) -> Option<String> {
-    None
+use anyhow::Result;
+
+pub fn read(path: &str) -> Result<Option<String>> {
+    Ok(None)
 }
 
 #[cfg(test)]
@@ -10,7 +12,13 @@ mod tests {
 
     #[test]
     fn read_returns_none_if_file_does_not_exist() {
-        let text = read("does/not.exist.txt");
-        assert_eq!(text, None);
+        let text = read("does/not/exist.txt").unwrap();
+        assert_eq!(text, None, "expected None");
+    }
+
+    #[test]
+    fn read_returns_none_for_empty_file() {
+        let text = read("tests/data/empty.txt").unwrap();
+        assert_eq!(text, None, "expected None");
     }
 }
