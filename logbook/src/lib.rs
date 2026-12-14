@@ -21,4 +21,10 @@ mod tests {
         let text = read("tests/data/empty.txt").unwrap();
         assert_eq!(text, None, "expected None");
     }
+
+    #[test]
+    fn read_returns_contents_of_file_as_string() {
+        let text = read("tests/data/empty.txt").unwrap();
+        assert_eq!(text, Some(String::from("hello world")), "wrong text");
+    }
 }
