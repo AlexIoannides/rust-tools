@@ -1,10 +1,6 @@
 //! Command line interface for logbook
 
-use std::{
-    env,
-    fs,
-    io::Write,
-};
+use std::{env, fs, io::Write};
 
 use ::anyhow::Result;
 
@@ -14,14 +10,12 @@ fn main() -> Result<()> {
     // Get message to add to log
     let args: Vec<_> = env::args().skip(1).collect();
     if args.is_empty() {
-        match fs::exists(LOGBOOK_FILENAME) {
-            Ok(true) => {
-                // Print current state of log
-                let log = fs::read_to_string(LOGBOOK_FILENAME)?;
-                print!("{log}");
-            },
-            Ok(false) => println!("Logbook is empty."),
-            Err(_) => println!("Cannot access FS."),
+        if fs::exists(LOGBOOK_FILENAME)? {
+            // Print current state of log
+            let log = fs::read_to_string(LOGBOOK_FILENAME)?;
+            print!("{log}");
+        } else {
+            println!("Logbook is empty.")
         }
     } else {
         // Write to log
