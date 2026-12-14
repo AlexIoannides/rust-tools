@@ -1,6 +1,6 @@
 //! Logbook API
 
-pub fn read(path: String) -> Option<String> {
+pub fn read(path: &str) -> Option<String> {
     None
 }
 
@@ -10,7 +10,7 @@ mod tests {
 
     #[test]
     fn read_returns_none_if_file_does_not_exist() {
-        let text = read("does/not.exist.txt".to_string());
+        let text = read("does/not.exist.txt");
         assert_eq!(text, None);
     }
 }
