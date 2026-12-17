@@ -2,18 +2,19 @@
 
 use std::{env, fs, io::Write};
 
-use ::anyhow::Result;
+use anyhow::Result;
+
+use logbook;
 
 const LOGBOOK_FILENAME: &str = "logbook.txt";
 
 fn main() -> Result<()> {
     // Get message to add to log
     let args: Vec<_> = env::args().skip(1).collect();
+    // Read log
     if args.is_empty() {
-        if fs::exists(LOGBOOK_FILENAME)? {
-            // Print current state of log
-            let log = fs::read_to_string(LOGBOOK_FILENAME)?;
-            print!("{log}");
+        if let Some(log) = logbook::read(LOGBOOK_FILENAME)? {
+            println!("{log}");
         } else {
             println!("Logbook is empty.")
         }
