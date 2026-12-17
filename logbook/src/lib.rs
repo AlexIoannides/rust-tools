@@ -3,7 +3,6 @@
 use std::fs;
 
 use anyhow::Result;
-use tempfile::tempdir;
 
 pub fn read(path: &str) -> Result<Option<String>> {
     if fs::exists(path)? {
@@ -25,6 +24,7 @@ pub fn append(path: &str, msg: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tempfile::tempdir;
 
     #[test]
     fn read_returns_none_if_file_does_not_exist() {
@@ -46,11 +46,11 @@ mod tests {
 
     #[test]
     fn append_creates_file_if_necessary() {
-        let dir = tempdir()?;
-        let path = dir.path().join("new_log.txt").into_string()?;
+        let dir = tempdir().unwrap();
+        let path = dir.path().join("new_log.txt").into_string().unwrap();
         let msg = String::from("foo");
-        append(&path, &msg);
-        assert!(fs::exists(path)?, "file does not exist");
-        assert!(fs::read_to_string(path)?, msg, "wrong text");
+        append(&path, &msg).unwrap();
+        assert!(fs::exists(&path).unwrap(), "file does not exist");
+        assert_eq!(fs::read_to_string(&path).unwrap(), msg, "wrong text");
     }
 }
