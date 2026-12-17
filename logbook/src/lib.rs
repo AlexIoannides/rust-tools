@@ -1,12 +1,13 @@
 //! Logbook API
 
+use std::path::Path;
 use std::fs;
 
 use anyhow::Result;
 
-pub fn read(path: &str) -> Result<Option<String>> {
-    if fs::exists(path)? {
-        let log = fs::read_to_string(path)?;
+pub fn read(path: impl AsRef<Path>) -> Result<Option<String>> {
+    if fs::exists(&path)? {
+        let log = fs::read_to_string(&path)?;
         if log.is_empty() {
             Ok(None)
         } else {
@@ -17,7 +18,7 @@ pub fn read(path: &str) -> Result<Option<String>> {
     }
 }
 
-pub fn append(path: &str, msg: &str) -> Result<()> {
+pub fn append(path: impl AsRef<Path>, msg: &str) -> Result<()> {
     Ok(())
 }
 
@@ -47,10 +48,9 @@ mod tests {
     #[test]
     fn append_creates_file_if_necessary() {
         let dir = tempdir().unwrap();
-        let path = dir.path().join("new_log.txt").into_string().unwrap();
+        let path = dir.path().join("new_log.txt");
         let msg = String::from("foo");
         append(&path, &msg).unwrap();
-        assert!(fs::exists(&path).unwrap(), "file does not exist");
-        assert_eq!(fs::read_to_string(&path).unwrap(), msg, "wrong text");
+        assert_eq!(fs::read_to_string(path).unwrap(), msg, "wrong text");
     }
 }
