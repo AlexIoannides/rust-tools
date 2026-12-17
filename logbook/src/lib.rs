@@ -1,7 +1,7 @@
 //! Logbook API
 
 use std::path::Path;
-use std::fs;
+use std::{fs, io::Write};
 
 use anyhow::Result;
 
@@ -19,6 +19,11 @@ pub fn read(path: impl AsRef<Path>) -> Result<Option<String>> {
 }
 
 pub fn append(path: impl AsRef<Path>, msg: &str) -> Result<()> {
+    let file = fs::File::options()
+        .create(true)
+        .append(true)
+        .open(path)?;
+    writeln!(&file, "{msg}")?;
     Ok(())
 }
 
@@ -51,6 +56,6 @@ mod tests {
         let path = dir.path().join("new_log.txt");
         let msg = String::from("foo");
         append(&path, &msg).unwrap();
-        assert_eq!(fs::read_to_string(path).unwrap(), msg, "wrong text");
+        assert_eq!(fs::read_to_string(path).unwrap().trim_end(), msg, "wrong text");
     }
 }
